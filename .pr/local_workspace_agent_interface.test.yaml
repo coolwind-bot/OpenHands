@@ -1,0 +1,13 @@
+llm:
+  model: "openai/cec289c11d5d44c8bb534debb29e7547"
+  api_key: "8f037bce27bc46a79e15f8ea751e8edd"
+  base_url: "https://wishub-x5.ctyun.cn/v1"
+  custom_llm_provider: "openai"
+
+agent:
+  runtime: "cli"
+  workspace_path: "/root/OpenHands-main/.pr/interface_case_workspace"
+  file_store_path: "/tmp/openhands-interface-store"
+  agent: "CodeActAgent"
+  max_iterations: 6
+  confirmation_mode: false
