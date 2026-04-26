@@ -19,9 +19,13 @@ class DockerRuntimeBuilder(RuntimeBuilder):
 
         version_info = self.docker_client.version()
         server_version = version_info.get('Version', '').replace('-', '.')
-        self.is_podman = (
-            version_info.get('Components')[0].get('Name').startswith('Podman')
+        components = version_info.get('Components') or []
+        component_name = (
+            components[0].get('Name', '')
+            if components and isinstance(components[0], dict)
+            else ''
         )
+        self.is_podman = component_name.startswith('Podman')
         if (
             tuple(map(int, server_version.split('.')[:2])) < (18, 9)
             and not self.is_podman
@@ -79,9 +83,13 @@ class DockerRuntimeBuilder(RuntimeBuilder):
         self.docker_client = docker.from_env()
         version_info = self.docker_client.version()
         server_version = version_info.get('Version', '').split('+')[0].replace('-', '.')
-        self.is_podman = (
-            version_info.get('Components')[0].get('Name').startswith('Podman')
+        components = version_info.get('Components') or []
+        component_name = (
+            components[0].get('Name', '')
+            if components and isinstance(components[0], dict)
+            else ''
         )
+        self.is_podman = component_name.startswith('Podman')
         if tuple(map(int, server_version.split('.'))) < (18, 9) and not self.is_podman:
             raise AgentRuntimeBuildError(
                 'Docker server version must be >= 18.09 to use BuildKit'

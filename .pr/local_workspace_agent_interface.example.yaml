@@ -1,0 +1,12 @@
+llm:
+  model: "your-model-id"
+  api_key: "your-api-key"
+  base_url: "https://your-openai-compatible-endpoint/v1"
+
+agent:
+  runtime: "cli"
+  workspace_path: "/absolute/path/to/your/workspace"
+  file_store_path: "/tmp/openhands-interface-store"
+  agent: "CodeActAgent"
+  max_iterations: 20
+  confirmation_mode: false
